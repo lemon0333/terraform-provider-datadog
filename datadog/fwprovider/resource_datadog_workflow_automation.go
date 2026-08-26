@@ -9,11 +9,15 @@ import (
 	"sort"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadogV2" // v0.1.0, else breaking
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	frameworkPath "github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
@@ -21,8 +25,9 @@ import (
 )
 
 var (
-	_ resource.ResourceWithConfigure   = &workflowAutomationResource{}
-	_ resource.ResourceWithImportState = &workflowAutomationResource{}
+	_ resource.ResourceWithConfigure      = &workflowAutomationResource{}
+	_ resource.ResourceWithImportState    = &workflowAutomationResource{}
+	_ resource.ResourceWithValidateConfig = &workflowAutomationResource{}
 )
 
 type workflowAutomationResource struct {
@@ -38,6 +43,17 @@ type workflowAutomationResourceModel struct {
 	Published     types.Bool           `tfsdk:"published"`
 	SpecJson      jsontypes.Normalized `tfsdk:"spec_json"`
 	WebhookSecret types.String         `tfsdk:"webhook_secret"`
+	RunAs         types.Object         `tfsdk:"run_as"`
+}
+
+type workflowAutomationRunAsModel struct {
+	Type types.String `tfsdk:"type"`
+	ID   types.String `tfsdk:"id"`
+}
+
+var workflowAutomationRunAsAttributeTypes = map[string]attr.Type{
+	"type": types.StringType,
+	"id":   types.StringType,
 }
 
 func NewWorkflowAutomationResource() resource.Resource {
@@ -94,12 +110,87 @@ func (r *workflowAutomationResource) Schema(_ context.Context, _ resource.Schema
 				// BE validation requires 16 characters
 				Validators: []validator.String{stringvalidator.LengthAtLeast(16)},
 			},
+			"run_as": schema.SingleNestedAttribute{
+				Description: "Identity used to run the workflow. When omitted, the server-managed value is preserved.",
+				Optional:    true,
+				Computed:    true,
+				PlanModifiers: []planmodifier.Object{
+					objectplanmodifier.UseStateForUnknown(),
+				},
+				Attributes: map[string]schema.Attribute{
+					"type": schema.StringAttribute{
+						Optional:    true,
+						Computed:    true,
+						Description: "Type of identity used to run the workflow. Required when `run_as` is configured.",
+						Validators: []validator.String{
+							stringvalidator.OneOf("owner", "service_account", "initiator"),
+						},
+					},
+					"id": schema.StringAttribute{
+						Optional:    true,
+						Computed:    true,
+						Description: "Service account identifier. Required when `type` is `service_account` and omitted otherwise.",
+					},
+				},
+			},
 		},
 	}
 }
 
 func (r *workflowAutomationResource) ImportState(ctx context.Context, request resource.ImportStateRequest, response *resource.ImportStateResponse) {
 	resource.ImportStatePassthroughID(ctx, frameworkPath.Root("id"), request, response)
+}
+
+func (r *workflowAutomationResource) ValidateConfig(ctx context.Context, request resource.ValidateConfigRequest, response *resource.ValidateConfigResponse) {
+	var config workflowAutomationResourceModel
+	response.Diagnostics.Append(request.Config.Get(ctx, &config)...)
+	if response.Diagnostics.HasError() || config.RunAs.IsNull() || config.RunAs.IsUnknown() {
+		return
+	}
+
+	runAs := workflowAutomationRunAsFromObject(config.RunAs)
+	if runAs.Type.IsUnknown() {
+		return
+	}
+	if runAs.Type.IsNull() {
+		response.Diagnostics.AddAttributeError(
+			frameworkPath.Root("run_as").AtName("type"),
+			"Missing run_as type",
+			"run_as.type must be provided when run_as is configured.",
+		)
+		return
+	}
+
+	runAsType := runAs.Type.ValueString()
+	if runAsType == "service_account" {
+		if runAs.ID.IsUnknown() {
+			return
+		}
+		if runAs.ID.IsNull() || runAs.ID.ValueString() == "" {
+			response.Diagnostics.AddAttributeError(
+				frameworkPath.Root("run_as").AtName("id"),
+				"Missing run_as service account ID",
+				"run_as.id must be a non-empty value when run_as.type is service_account.",
+			)
+			return
+		}
+		if _, err := parseWorkflowServiceAccountID(runAs.ID.ValueString()); err != nil {
+			response.Diagnostics.AddAttributeError(
+				frameworkPath.Root("run_as").AtName("id"),
+				"Invalid run_as service account ID",
+				"run_as.id must be a canonical UUID when run_as.type is service_account.",
+			)
+		}
+		return
+	}
+
+	if (runAsType == "owner" || runAsType == "initiator") && !runAs.ID.IsNull() && !runAs.ID.IsUnknown() {
+		response.Diagnostics.AddAttributeError(
+			frameworkPath.Root("run_as").AtName("id"),
+			"Invalid run_as ID",
+			"run_as.id must be omitted when run_as.type is owner or initiator.",
+		)
+	}
 }
 
 func (r *workflowAutomationResource) Create(ctx context.Context, request resource.CreateRequest, response *resource.CreateResponse) {
@@ -110,7 +201,17 @@ func (r *workflowAutomationResource) Create(ctx context.Context, request resourc
 		return
 	}
 
-	createRequest, err := workflowAutomationModelToCreateApiRequest(plan)
+	var config workflowAutomationResourceModel
+	response.Diagnostics.Append(request.Config.Get(ctx, &config)...)
+	if response.Diagnostics.HasError() {
+		return
+	}
+
+	requestModel := plan
+	if config.RunAs.IsNull() {
+		requestModel.RunAs = types.ObjectNull(workflowAutomationRunAsAttributeTypes)
+	}
+	createRequest, err := workflowAutomationModelToCreateApiRequest(requestModel)
 	if err != nil {
 		response.Diagnostics.AddError("Error building create workflow request", err.Error())
 		return
@@ -133,6 +234,16 @@ func (r *workflowAutomationResource) Create(ctx context.Context, request resourc
 
 	// Set computed values
 	plan.ID = types.StringPointerValue(createResp.Data.Id)
+	plan.RunAs, err = apiWorkflowRunAsToModelWithFallback(
+		createResp.Data.Attributes.RunAsUserMode,
+		createResp.Data.Relationships,
+		config.RunAs,
+		plan.RunAs,
+	)
+	if err != nil {
+		response.Diagnostics.AddError("Error reading run_as from create workflow response", err.Error())
+		return
+	}
 
 	diags = response.State.Set(ctx, &plan)
 	response.Diagnostics.Append(diags...)
@@ -180,13 +291,23 @@ func (r *workflowAutomationResource) Update(ctx context.Context, request resourc
 		return
 	}
 
-	updateRequest, err := workflowAutomationModelToUpdateApiRequest(plan)
+	var config workflowAutomationResourceModel
+	response.Diagnostics.Append(request.Config.Get(ctx, &config)...)
+	if response.Diagnostics.HasError() {
+		return
+	}
+
+	requestModel := plan
+	if config.RunAs.IsNull() {
+		requestModel.RunAs = types.ObjectNull(workflowAutomationRunAsAttributeTypes)
+	}
+	updateRequest, err := workflowAutomationModelToUpdateApiRequest(requestModel)
 	if err != nil {
 		response.Diagnostics.AddError("Error building update workflow request", err.Error())
 		return
 	}
 
-	_, httpResp, err := r.Api.UpdateWorkflow(r.Auth, plan.ID.ValueString(), *updateRequest)
+	updateResp, httpResp, err := r.Api.UpdateWorkflow(r.Auth, plan.ID.ValueString(), *updateRequest)
 	if err != nil {
 		if httpResp != nil {
 			body, err := io.ReadAll(httpResp.Body)
@@ -198,6 +319,18 @@ func (r *workflowAutomationResource) Update(ctx context.Context, request resourc
 		} else {
 			response.Diagnostics.AddError("Error updating workflow", err.Error())
 		}
+		return
+	}
+
+	var runAsUserMode *datadogV2.WorkflowRunAsUserMode
+	var relationships *datadogV2.WorkflowDataRelationships
+	if updateResp.Data != nil {
+		runAsUserMode = updateResp.Data.Attributes.RunAsUserMode
+		relationships = updateResp.Data.Relationships
+	}
+	plan.RunAs, err = apiWorkflowRunAsToModelWithFallback(runAsUserMode, relationships, config.RunAs, plan.RunAs)
+	if err != nil {
+		response.Diagnostics.AddError("Error reading run_as from update workflow response", err.Error())
 		return
 	}
 
@@ -229,6 +362,47 @@ func (r *workflowAutomationResource) Delete(ctx context.Context, request resourc
 	}
 }
 
+func parseWorkflowServiceAccountID(value string) (uuid.UUID, error) {
+	id, err := uuid.Parse(value)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	if id.String() != value {
+		return uuid.Nil, fmt.Errorf("must use canonical UUID format")
+	}
+	return id, nil
+}
+
+func workflowAutomationModelToApiRunAs(runAs types.Object) (*datadogV2.WorkflowRunAs, error) {
+	if runAs.IsNull() || runAs.IsUnknown() {
+		return nil, nil
+	}
+
+	runAsModel := workflowAutomationRunAsFromObject(runAs)
+	var apiRunAs datadogV2.WorkflowRunAs
+	switch runAsModel.Type.ValueString() {
+	case "owner":
+		apiRunAs = datadogV2.WorkflowRunAsOwnerAsWorkflowRunAs(
+			datadogV2.NewWorkflowRunAsOwner(datadogV2.WORKFLOWRUNASOWNERTYPE_OWNER),
+		)
+	case "service_account":
+		id, err := parseWorkflowServiceAccountID(runAsModel.ID.ValueString())
+		if err != nil {
+			return nil, fmt.Errorf("invalid run_as service account ID: %w", err)
+		}
+		apiRunAs = datadogV2.WorkflowRunAsServiceAccountAsWorkflowRunAs(
+			datadogV2.NewWorkflowRunAsServiceAccount(id, datadogV2.WORKFLOWRUNASSERVICEACCOUNTTYPE_SERVICE_ACCOUNT),
+		)
+	case "initiator":
+		apiRunAs = datadogV2.WorkflowRunAsInitiatorAsWorkflowRunAs(
+			datadogV2.NewWorkflowRunAsInitiator(datadogV2.WORKFLOWRUNASINITIATORTYPE_INITIATOR),
+		)
+	default:
+		return nil, fmt.Errorf("invalid run_as type %q", runAsModel.Type.ValueString())
+	}
+	return &apiRunAs, nil
+}
+
 func workflowAutomationModelToCreateApiRequest(workflowAutomationModel workflowAutomationResourceModel) (*datadogV2.CreateWorkflowRequest, error) {
 	attributes := datadogV2.NewWorkflowDataAttributesWithDefaults()
 	attributes.SetName(workflowAutomationModel.Name.ValueString())
@@ -241,8 +415,15 @@ func workflowAutomationModelToCreateApiRequest(workflowAutomationModel workflowA
 	attributes.SetTags(tags)
 	attributes.SetPublished(workflowAutomationModel.Published.ValueBool())
 	attributes.SetWebhookSecret(workflowAutomationModel.WebhookSecret.ValueString())
+	runAs, err := workflowAutomationModelToApiRunAs(workflowAutomationModel.RunAs)
+	if err != nil {
+		return nil, err
+	}
+	if runAs != nil {
+		attributes.SetRunAs(*runAs)
+	}
 
-	err := json.Unmarshal([]byte(workflowAutomationModel.SpecJson.ValueString()), &attributes.Spec)
+	err = json.Unmarshal([]byte(workflowAutomationModel.SpecJson.ValueString()), &attributes.Spec)
 	if err != nil {
 		err = fmt.Errorf("error unmarshalling spec json string to attributes.Spec struct: %s", err)
 		return nil, err
@@ -271,8 +452,15 @@ func workflowAutomationModelToUpdateApiRequest(workflowAutomationModel workflowA
 	attributes.SetTags(tags)
 	attributes.SetPublished(workflowAutomationModel.Published.ValueBool())
 	attributes.SetWebhookSecret(workflowAutomationModel.WebhookSecret.ValueString())
+	runAs, err := workflowAutomationModelToApiRunAs(workflowAutomationModel.RunAs)
+	if err != nil {
+		return nil, err
+	}
+	if runAs != nil {
+		attributes.SetRunAs(*runAs)
+	}
 
-	err := json.Unmarshal([]byte(workflowAutomationModel.SpecJson.ValueString()), &attributes.Spec)
+	err = json.Unmarshal([]byte(workflowAutomationModel.SpecJson.ValueString()), &attributes.Spec)
 	if err != nil {
 		err = fmt.Errorf("error unmarshalling spec json string to attributes.Spec struct: %s", err)
 		return nil, err
@@ -305,6 +493,11 @@ func apiResponseToWorkflowAutomationResourceModel(workflow *datadogV2.GetWorkflo
 	}
 
 	workflowModel.Published = types.BoolPointerValue(attributes.Published)
+	var err error
+	workflowModel.RunAs, err = apiWorkflowRunAsToModel(attributes.RunAsUserMode, workflow.Data.Relationships)
+	if err != nil {
+		return nil, err
+	}
 
 	sort.Strings(attributes.Tags)
 	var tags []types.String = make([]types.String, 0, len(attributes.Tags))
@@ -321,6 +514,88 @@ func apiResponseToWorkflowAutomationResourceModel(workflow *datadogV2.GetWorkflo
 	workflowModel.SpecJson = jsontypes.NewNormalizedValue(string(marshalledBytes))
 
 	return workflowModel, nil
+}
+
+func workflowAutomationRunAsFromObject(runAs types.Object) workflowAutomationRunAsModel {
+	attributes := runAs.Attributes()
+	return workflowAutomationRunAsModel{
+		Type: attributes["type"].(types.String),
+		ID:   attributes["id"].(types.String),
+	}
+}
+
+func normalizeWorkflowAutomationRunAs(runAs types.Object) (types.Object, error) {
+	if runAs.IsNull() || runAs.IsUnknown() {
+		return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("run_as is not known")
+	}
+
+	runAsModel := workflowAutomationRunAsFromObject(runAs)
+	if runAsModel.Type.IsNull() || runAsModel.Type.IsUnknown() {
+		return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("run_as.type is not known")
+	}
+
+	id := types.StringNull()
+	if runAsModel.Type.ValueString() == "service_account" {
+		if runAsModel.ID.IsNull() || runAsModel.ID.IsUnknown() {
+			return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("run_as.id is not known")
+		}
+		id = runAsModel.ID
+	}
+	return types.ObjectValueMust(
+		workflowAutomationRunAsAttributeTypes,
+		map[string]attr.Value{
+			"type": runAsModel.Type,
+			"id":   id,
+		},
+	), nil
+}
+
+func apiWorkflowRunAsToModel(runAsUserMode *datadogV2.WorkflowRunAsUserMode, relationships *datadogV2.WorkflowDataRelationships) (types.Object, error) {
+	if runAsUserMode == nil {
+		return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("workflow response is missing runAsUserMode")
+	}
+
+	runAsType := string(*runAsUserMode)
+	if runAsType != "owner" && runAsType != "service_account" && runAsType != "initiator" {
+		return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("workflow response has unsupported runAsUserMode %q", runAsType)
+	}
+
+	id := types.StringNull()
+	if runAsType == "service_account" {
+		if relationships == nil || relationships.RunAs == nil || relationships.RunAs.Data == nil || relationships.RunAs.Data.Id == "" {
+			return types.ObjectNull(workflowAutomationRunAsAttributeTypes), fmt.Errorf("workflow response is missing the runAs relationship for service_account mode")
+		}
+		id = types.StringValue(relationships.RunAs.Data.Id)
+	}
+	return types.ObjectValueMust(
+		workflowAutomationRunAsAttributeTypes,
+		map[string]attr.Value{
+			"type": types.StringValue(runAsType),
+			"id":   id,
+		},
+	), nil
+}
+
+func apiWorkflowRunAsToModelWithFallback(runAsUserMode *datadogV2.WorkflowRunAsUserMode, relationships *datadogV2.WorkflowDataRelationships, configured, planned types.Object) (types.Object, error) {
+	responseRunAs, err := apiWorkflowRunAsToModel(runAsUserMode, relationships)
+	if err == nil {
+		return responseRunAs, nil
+	}
+	if configured.IsNull() && (planned.IsNull() || planned.IsUnknown()) {
+		return responseRunAs, err
+	}
+
+	plannedRunAs, plannedErr := normalizeWorkflowAutomationRunAs(planned)
+	if plannedErr != nil {
+		return responseRunAs, plannedErr
+	}
+	if runAsUserMode != nil {
+		plannedRunAsType := workflowAutomationRunAsFromObject(plannedRunAs).Type.ValueString()
+		if string(*runAsUserMode) != "service_account" || plannedRunAsType != "service_account" {
+			return responseRunAs, err
+		}
+	}
+	return plannedRunAs, nil
 }
 
 // Read logic is shared between data source and resource

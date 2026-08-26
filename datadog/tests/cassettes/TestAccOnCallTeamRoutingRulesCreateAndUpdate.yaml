@@ -13,7 +13,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","published":true,"spec":{"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","steps":[],"triggers":[{"onCallTrigger":{},"startStepNames":[]}]},"tags":["service:foo","team:bar"],"webhookSecret":""},"type":"workflows"}}
+            {"data":{"attributes":{"description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","published":true,"spec":{"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","steps":[],"triggers":[{"onCallTrigger":{},"startStepNames":[]}]},"tags":["service:foo","team:bar"],"webhookSecret":""},"type":"workflows"}}
         form: {}
         headers:
             Accept:
@@ -28,15 +28,15 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 739
+        content_length: 791
         uncompressed: false
-        body: '{"data":{"id":"67363e05-ac62-4c7f-b296-5f9d8dbb2561","type":"workflows","attributes":{"createdAt":"2026-05-26T18:51:36.721941Z","description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","published":true,"spec":{"triggers":[{"startStepNames":[],"onCallTrigger":{}}],"steps":[],"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"},"tags":["service:foo","team:bar"],"updatedAt":"2026-05-26T18:51:36.721941Z"},"relationships":{"creator":{"data":{"id":"d51ff1ac-0571-4b15-a498-d01e4f156725","type":"users"}},"owner":{"data":{"id":"d51ff1ac-0571-4b15-a498-d01e4f156725","type":"users"}}}}}'
+        body: '{"data":{"id":"83bd24c2-d68c-4763-9dab-bf7107d310b5","type":"workflows","attributes":{"createdAt":"2026-08-27T19:55:07.280885Z","description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","published":true,"runAsUserMode":"owner","sensitivePrivileges":false,"spec":{"triggers":[{"startStepNames":[],"onCallTrigger":{}}],"steps":[],"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"},"tags":["service:foo","team:bar"],"updatedAt":"2026-08-27T19:55:07.280885Z"},"relationships":{"creator":{"data":{"id":"3ad549bf-eba0-11e9-a77a-0705486660d0","type":"users"}},"owner":{"data":{"id":"3ad549bf-eba0-11e9-a77a-0705486660d0","type":"users"}}}}}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 201 Created
         code: 201
-        duration: 142.2865ms
+        duration: 104.904056ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -49,7 +49,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"},"type":"team"}}
+            {"data":{"attributes":{"description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"},"type":"team"}}
         form: {}
         headers:
             Accept:
@@ -66,13 +66,13 @@ interactions:
         trailer: {}
         content_length: 797
         uncompressed: false
-        body: '{"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team","attributes":{"avatar":null,"banner":6,"created_at":"2026-05-26T18:51:36.718628+00:00","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","hidden_modules":null,"is_managed":false,"link_count":0,"modified_at":"2026-05-26T18:51:36.718628+00:00","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","provisioned_by":"teams_terraform","summary":"Description","user_count":0,"visible_modules":null},"relationships":{"team_links":{"data":[],"links":{"related":"/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2/links"}},"user_team_permissions":{"data":null,"links":{"related":"/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2/permission-settings"}}}}}'
+        body: '{"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team","attributes":{"avatar":null,"banner":5,"created_at":"2026-08-27T19:55:07.280776+00:00","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","hidden_modules":null,"is_managed":false,"link_count":0,"modified_at":"2026-08-27T19:55:07.280776+00:00","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","provisioned_by":"teams_terraform","summary":"Description","user_count":0,"visible_modules":null},"relationships":{"team_links":{"data":[],"links":{"related":"/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c/links"}},"user_team_permissions":{"data":null,"links":{"related":"/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c/permission-settings"}}}}}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 201 Created
         code: 201
-        duration: 166.586792ms
+        duration: 113.750902ms
     - id: 2
       request:
         proto: HTTP/1.1
@@ -85,7 +85,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com"},"relationships":{"roles":{"data":[]}},"type":"users"}}
+            {"data":{"attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com"},"relationships":{"roles":{"data":[]}},"type":"users"}}
         form: {}
         headers:
             Accept:
@@ -104,13 +104,13 @@ interactions:
         content_length: -1
         uncompressed: true
         body: |
-            {"data":{"type":"users","id":"ab6140d2-6930-461d-97a6-586847029c89","attributes":{"uuid":"ab6140d2-6930-461d-97a6-586847029c89","name":null,"handle":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","created_at":"2026-05-26T18:51:37.259848+00:00","modified_at":"2026-05-26T18:51:37.259848+00:00","email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","icon":"https://secure.gravatar.com/avatar/8343a5eceabed31f680dbeea130dee00?s=48&d=retro","title":null,"verified":false,"service_account":false,"disabled":false,"allowed_login_methods":[],"status":"Pending","last_login_time":null},"relationships":{"roles":{"data":[]},"org":{"data":{"type":"orgs","id":"4dee724d-00cc-11ea-a77b-570c9d03c6c5"}}}}}
+            {"data":{"type":"users","id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","attributes":{"uuid":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","name":null,"handle":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","created_at":"2026-08-27T19:55:07.308875+00:00","modified_at":"2026-08-27T19:55:07.308875+00:00","email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","icon":"https://secure.gravatar.com/avatar/827f0e892d78f1d5b2cae7374f6f5be5?s=48&d=retro","title":null,"verified":false,"service_account":false,"disabled":false,"allowed_login_methods":[],"status":"Pending","last_login_time":null},"relationships":{"roles":{"data":[]},"org":{"data":{"type":"orgs","id":"4dee724d-00cc-11ea-a77b-570c9d03c6c5"}}}}}
         headers:
             Content-Type:
                 - application/json
         status: 201 Created
         code: 201
-        duration: 711.987875ms
+        duration: 164.53095ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -123,7 +123,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":[{"relationships":{"user":{"data":{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"}}},"type":"user_invitations"}]}
+            {"data":[{"relationships":{"user":{"data":{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"}}},"type":"user_invitations"}]}
         form: {}
         headers:
             Accept:
@@ -142,13 +142,13 @@ interactions:
         content_length: -1
         uncompressed: true
         body: |
-            {"data":[{"type":"user_invitations","id":"eccd32d4-5933-11f1-a32b-da7ad0900002","attributes":{"uuid":"eccd32d4-5933-11f1-a32b-da7ad0900002","login_method":null,"invite_type":"basic_invite","created_at":"2026-05-26T18:51:37.626813+00:00","expires_at":"2026-05-28T18:51:37.500891+00:00"},"relationships":{"user":{"data":{"type":"users","id":"ab6140d2-6930-461d-97a6-586847029c89"}}}}]}
+            {"data":[{"type":"user_invitations","id":"341e9054-a251-11f1-9632-da7ad0900002","attributes":{"uuid":"341e9054-a251-11f1-9632-da7ad0900002","login_method":null,"invite_type":"saml_invite","created_at":"2026-08-27T19:55:07.565663+00:00","expires_at":"2026-08-29T19:55:07.522084+00:00"},"relationships":{"user":{"data":{"type":"users","id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a"}}}}]}
         headers:
             Content-Type:
                 - application/json
         status: 201 Created
         code: 201
-        duration: 412.651542ms
+        duration: 234.577208ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -161,7 +161,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"layers":[{"effective_date":"2025-01-01T00:00:00Z","interval":{"days":1,"seconds":300},"members":[{"user":{"id":"ab6140d2-6930-461d-97a6-586847029c89"}},{}],"name":"Primary On-Call Layer","restrictions":[{"end_day":"monday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"}],"rotation_start":"2025-01-01T00:00:00Z"}],"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","time_zone":"America/New_York"},"relationships":{"teams":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"}]}},"type":"schedules"}}
+            {"data":{"attributes":{"layers":[{"effective_date":"2025-01-01T00:00:00Z","interval":{"days":1,"seconds":300},"members":[{"user":{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a"}},{}],"name":"Primary On-Call Layer","restrictions":[{"end_day":"monday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"}],"rotation_start":"2025-01-01T00:00:00Z"}],"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","time_zone":"America/New_York"},"relationships":{"teams":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"}]}},"type":"schedules"}}
         form: {}
         headers:
             Accept:
@@ -178,13 +178,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers"}]},"teams":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"}]}}},"included":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers","attributes":{"applied_rotation_start":"2025-01-01T00:00:00Z","effective_date":"2025-01-01T00:00:00Z","interval":{"seconds":300,"days":1},"name":"Primary On-Call Layer","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}],"rotation_start":"2025-01-01T00:00:00Z"},"relationships":{"members":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-1","type":"members"},{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-2","type":"members"}]}}},{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-1","type":"members","relationships":{"user":{"data":{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"}}}},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","name":"","status":"pending"}}]}'
+        body: '{"data":{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","tags":[],"time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers"}]},"teams":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"}]}}},"included":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers","attributes":{"applied_rotation_start":"2025-01-01T00:00:00Z","effective_date":"2025-01-01T00:00:00Z","interval":{"seconds":300,"days":1},"name":"Primary On-Call Layer","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}],"rotation_start":"2025-01-01T00:00:00Z"},"relationships":{"members":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-1","type":"members"},{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-2","type":"members"}]}}},{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-1","type":"members","relationships":{"user":{"data":{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"}}}},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","name":"","status":"pending"}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 201 Created
         code: 201
-        duration: 90.492834ms
+        duration: 105.975065ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -197,7 +197,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","resolve_page_on_policy_end":true,"retries":3,"steps":[{"assignment":"round-robin","escalate_after_seconds":300,"targets":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"},{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules"}]}]},"type":"policies"}}
+            {"data":{"attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","resolve_page_on_policy_end":true,"retries":3,"steps":[{"assignment":"round-robin","escalate_after_seconds":300,"targets":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"},{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules"}]}]},"type":"policies"}}
         form: {}
         headers:
             Accept:
@@ -214,13 +214,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies","attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","resolve_page_on_policy_end":true,"retries":3,"tags":[]},"relationships":{"steps":{"data":[{"id":"30e86c60-36c6-4df0-96cc-2d3f6c45806c","type":"steps"}]},"teams":{"data":[]}}},"included":[{"id":"30e86c60-36c6-4df0-96cc-2d3f6c45806c","type":"steps","attributes":{"assignment":"round-robin","escalate_after_seconds":300},"relationships":{"targets":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"},{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules"}]}}},{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams","attributes":{"avatar":"","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"}},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","name":"","status":"pending"}},{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers"}]},"teams":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"}]}}}]}'
+        body: '{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies","attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","resolve_page_on_policy_end":true,"retries":3,"tags":[]},"relationships":{"steps":{"data":[{"id":"33776417-eba3-4a35-b812-787d937080cf","type":"steps"}]},"teams":{"data":[]}}},"included":[{"id":"33776417-eba3-4a35-b812-787d937080cf","type":"steps","attributes":{"assignment":"round-robin","escalate_after_seconds":300},"relationships":{"targets":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"},{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules"}]}}},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","name":"","status":"pending"}},{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","tags":[],"time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers"}]},"teams":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"}]}}},{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams","attributes":{"avatar":"","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 201 Created
         code: 201
-        duration: 216.580583ms
+        duration: 137.126463ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -233,14 +233,14 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"attributes":{"rules":[{"actions":[{"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","type":"workflow"}],"query":"tags.service:test","time_restriction":{"restrictions":[{"end_day":"monday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"}],"time_zone":"America/New_York"}},{"actions":[{"ack_timeout_minutes":30,"policy_id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","support_hours":{"restrictions":[{"end_day":"friday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"},{"end_day":"tuesday","end_time":"17:00:00","start_day":"tuesday","start_time":"09:00:00"},{"end_day":"wednesday","end_time":"17:00:00","start_day":"wednesday","start_time":"09:00:00"},{"end_day":"thursday","end_time":"17:00:00","start_day":"thursday","start_time":"09:00:00"},{"end_day":"friday","end_time":"17:00:00","start_day":"friday","start_time":"09:00:00"}],"time_zone":"America/New_York"},"type":"escalation_policy","urgency":"low"}],"query":"tags.service:payment"},{"actions":[],"policy_id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","query":"","urgency":"dynamic"}]},"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team_routing_rules"}}
+            {"data":{"attributes":{"rules":[{"actions":[{"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","type":"workflow"}],"query":"tags.service:test","time_restriction":{"restrictions":[{"end_day":"monday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"}],"time_zone":"America/New_York"}},{"actions":[{"ack_timeout_minutes":30,"policy_id":"e8c253f8-3051-4a98-a659-a245074a8c29","support_hours":{"restrictions":[{"end_day":"friday","end_time":"17:00:00","start_day":"monday","start_time":"09:00:00"},{"end_day":"tuesday","end_time":"17:00:00","start_day":"tuesday","start_time":"09:00:00"},{"end_day":"wednesday","end_time":"17:00:00","start_day":"wednesday","start_time":"09:00:00"},{"end_day":"thursday","end_time":"17:00:00","start_day":"thursday","start_time":"09:00:00"},{"end_day":"friday","end_time":"17:00:00","start_day":"friday","start_time":"09:00:00"}],"time_zone":"America/New_York"},"type":"escalation_policy","urgency":"low"}],"query":"tags.service:payment"},{"actions":[],"policy_id":"e8c253f8-3051-4a98-a659-a245074a8c29","query":"","urgency":"dynamic"}]},"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team_routing_rules"}}
         form: {}
         headers:
             Accept:
                 - application/json
             Content-Type:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/on-call/teams/df3beee0-3a83-4b89-9196-398a07557ef2/routing-rules?include=rules
+        url: https://api.datadoghq.com/api/v2/on-call/teams/f7a9df2e-22ae-4f34-8371-24e929b0759c/routing-rules?include=rules
         method: PUT
       response:
         proto: HTTP/1.1
@@ -250,13 +250,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team_routing_rules","relationships":{"rules":{"data":[{"id":"306040f5-6ce4-48e4-a7a2-67017e97a6b4","type":"team_routing_rules"},{"id":"c28c51da-efda-4b39-acf3-53af8453f02e","type":"team_routing_rules"},{"id":"d580deb1-f229-4f3b-b198-8760a477e17a","type":"team_routing_rules"}]}}},"included":[{"id":"306040f5-6ce4-48e4-a7a2-67017e97a6b4","type":"team_routing_rules","attributes":{"actions":[{"type":"workflow","handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"}],"query":"tags.service:test","time_restriction":{"time_zone":"America/New_York","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}]}}},{"id":"c28c51da-efda-4b39-acf3-53af8453f02e","type":"team_routing_rules","attributes":{"actions":[],"query":"tags.service:payment","urgency":"low"},"relationships":{"policy":{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies"}}}},{"id":"d580deb1-f229-4f3b-b198-8760a477e17a","type":"team_routing_rules","attributes":{"actions":[],"query":"","urgency":"dynamic"},"relationships":{"policy":{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies"}}}}]}'
+        body: '{"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team_routing_rules","relationships":{"rules":{"data":[{"id":"ee9107dc-9ebf-41c0-85a2-9d9f71c32d8f","type":"team_routing_rules"},{"id":"1f5edd20-0436-4905-9202-c4fa0cd2d1ba","type":"team_routing_rules"},{"id":"d64a123c-7585-4f22-a8bf-4a7932978938","type":"team_routing_rules"}]}}},"included":[{"id":"ee9107dc-9ebf-41c0-85a2-9d9f71c32d8f","type":"team_routing_rules","attributes":{"actions":[{"type":"workflow","handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"}],"query":"tags.service:test","time_restriction":{"time_zone":"America/New_York","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}]}}},{"id":"1f5edd20-0436-4905-9202-c4fa0cd2d1ba","type":"team_routing_rules","attributes":{"actions":[],"query":"tags.service:payment","urgency":"low"},"relationships":{"policy":{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies"}}}},{"id":"d64a123c-7585-4f22-a8bf-4a7932978938","type":"team_routing_rules","attributes":{"actions":[],"query":"","urgency":"dynamic"},"relationships":{"policy":{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies"}}}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 176.422083ms
+        duration: 207.144306ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -273,7 +273,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2
+        url: https://api.datadoghq.com/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c
         method: GET
       response:
         proto: HTTP/1.1
@@ -283,13 +283,13 @@ interactions:
         trailer: {}
         content_length: 727
         uncompressed: false
-        body: '{"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team","attributes":{"created_at":"2026-05-26T18:51:36.718628+00:00","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","is_managed":false,"link_count":0,"modified_at":"2026-05-26T18:51:36.718628+00:00","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","provisioned_by":"teams_terraform","summary":"Description","user_count":0},"relationships":{"team_links":{"data":[],"links":{"related":"/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2/links"}},"user_team_permissions":{"data":null,"links":{"related":"/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2/permission-settings"}}}}}'
+        body: '{"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team","attributes":{"created_at":"2026-08-27T19:55:07.280776+00:00","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","is_managed":false,"link_count":0,"modified_at":"2026-08-27T19:55:07.280776+00:00","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","provisioned_by":"teams_terraform","summary":"Description","user_count":0},"relationships":{"team_links":{"data":[],"links":{"related":"/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c/links"}},"user_team_permissions":{"data":null,"links":{"related":"/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c/permission-settings"}}}}}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 66.060125ms
+        duration: 58.01653ms
     - id: 8
       request:
         proto: HTTP/1.1
@@ -306,7 +306,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/workflows/67363e05-ac62-4c7f-b296-5f9d8dbb2561
+        url: https://api.datadoghq.com/api/v2/workflows/83bd24c2-d68c-4763-9dab-bf7107d310b5
         method: GET
       response:
         proto: HTTP/1.1
@@ -314,15 +314,15 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 739
+        content_length: 791
         uncompressed: false
-        body: '{"data":{"id":"67363e05-ac62-4c7f-b296-5f9d8dbb2561","type":"workflows","attributes":{"createdAt":"2026-05-26T18:51:36.721941Z","description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","published":true,"spec":{"triggers":[{"startStepNames":[],"onCallTrigger":{}}],"steps":[],"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"},"tags":["service:foo","team:bar"],"updatedAt":"2026-05-26T18:51:36.738915Z"},"relationships":{"creator":{"data":{"id":"d51ff1ac-0571-4b15-a498-d01e4f156725","type":"users"}},"owner":{"data":{"id":"d51ff1ac-0571-4b15-a498-d01e4f156725","type":"users"}}}}}'
+        body: '{"data":{"id":"83bd24c2-d68c-4763-9dab-bf7107d310b5","type":"workflows","attributes":{"createdAt":"2026-08-27T19:55:07.280885Z","description":"Workflow used by on-call team routing rules test.","name":"Team Rules Test Workflow tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","published":true,"runAsUserMode":"owner","sensitivePrivileges":false,"spec":{"triggers":[{"startStepNames":[],"onCallTrigger":{}}],"steps":[],"handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"},"tags":["service:foo","team:bar"],"updatedAt":"2026-08-27T19:55:07.301904Z"},"relationships":{"creator":{"data":{"id":"3ad549bf-eba0-11e9-a77a-0705486660d0","type":"users"}},"owner":{"data":{"id":"3ad549bf-eba0-11e9-a77a-0705486660d0","type":"users"}}}}}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 179.792042ms
+        duration: 75.963383ms
     - id: 9
       request:
         proto: HTTP/1.1
@@ -339,7 +339,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/users/ab6140d2-6930-461d-97a6-586847029c89
+        url: https://api.datadoghq.com/api/v2/users/017d3cf2-f7e9-4bd9-9a79-33c6799af90a
         method: GET
       response:
         proto: HTTP/1.1
@@ -351,13 +351,13 @@ interactions:
         content_length: -1
         uncompressed: true
         body: |
-            {"data":{"type":"users","id":"ab6140d2-6930-461d-97a6-586847029c89","attributes":{"uuid":"ab6140d2-6930-461d-97a6-586847029c89","name":null,"handle":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","created_at":"2026-05-26T18:51:37.259848+00:00","modified_at":"2026-05-26T18:51:37.259848+00:00","email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","icon":"https://secure.gravatar.com/avatar/8343a5eceabed31f680dbeea130dee00?s=48&d=retro","title":null,"verified":false,"service_account":false,"disabled":false,"allowed_login_methods":["google_oidc","standard"],"status":"Pending","mfa_enabled":false,"last_login_time":null},"relationships":{"roles":{"data":[]},"org":{"data":{"type":"orgs","id":"4dee724d-00cc-11ea-a77b-570c9d03c6c5"}},"team_roles":{"data":[]}}}}
+            {"data":{"type":"users","id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","attributes":{"uuid":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","name":null,"handle":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","created_at":"2026-08-27T19:55:07.308875+00:00","modified_at":"2026-08-27T19:55:07.308875+00:00","email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","icon":"https://secure.gravatar.com/avatar/827f0e892d78f1d5b2cae7374f6f5be5?s=48&d=retro","title":null,"verified":false,"service_account":false,"disabled":false,"allowed_login_methods":["SAML","google_oidc","standard"],"status":"Pending","mfa_enabled":false,"last_login_time":null},"relationships":{"roles":{"data":[]},"org":{"data":{"type":"orgs","id":"4dee724d-00cc-11ea-a77b-570c9d03c6c5"}},"team_roles":{"data":[]}}}}
         headers:
             Content-Type:
                 - application/json
         status: 200 OK
         code: 200
-        duration: 180.193583ms
+        duration: 132.441898ms
     - id: 10
       request:
         proto: HTTP/1.1
@@ -374,7 +374,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/on-call/schedules/8626ecfd-ba0f-4acc-a8e7-8239f7f4548e?include=layers%2Clayers.members.user
+        url: https://api.datadoghq.com/api/v2/on-call/schedules/88710d75-a1e7-4e7d-b839-a93add991d64?include=layers%2Clayers.members.user
         method: GET
       response:
         proto: HTTP/1.1
@@ -384,13 +384,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers"}]},"teams":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"}]}}},"included":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers","attributes":{"applied_rotation_start":"2025-01-01T00:00:00Z","effective_date":"2025-01-01T00:00:00Z","interval":{"seconds":300,"days":1},"name":"Primary On-Call Layer","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}],"rotation_start":"2025-01-01T00:00:00Z"},"relationships":{"members":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-1","type":"members"},{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-2","type":"members"}]}}},{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9-member-1","type":"members","relationships":{"user":{"data":{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"}}}},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","name":"","status":"pending"}}]}'
+        body: '{"data":{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","tags":[],"time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers"}]},"teams":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"}]}}},"included":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers","attributes":{"applied_rotation_start":"2025-01-01T00:00:00Z","effective_date":"2025-01-01T00:00:00Z","interval":{"seconds":300,"days":1},"name":"Primary On-Call Layer","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}],"rotation_start":"2025-01-01T00:00:00Z"},"relationships":{"members":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-1","type":"members"},{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-2","type":"members"}]}}},{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22-member-1","type":"members","relationships":{"user":{"data":{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"}}}},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","name":"","status":"pending"}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 59.022542ms
+        duration: 74.586743ms
     - id: 11
       request:
         proto: HTTP/1.1
@@ -407,7 +407,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/on-call/escalation-policies/9d40f0cd-0ae2-4239-95c8-568f8a58ef29?include=steps.targets
+        url: https://api.datadoghq.com/api/v2/on-call/escalation-policies/e8c253f8-3051-4a98-a659-a245074a8c29?include=steps.targets
         method: GET
       response:
         proto: HTTP/1.1
@@ -417,13 +417,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies","attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","resolve_page_on_policy_end":true,"retries":3,"tags":[]},"relationships":{"steps":{"data":[{"id":"30e86c60-36c6-4df0-96cc-2d3f6c45806c","type":"steps"}]},"teams":{"data":[]}}},"included":[{"id":"30e86c60-36c6-4df0-96cc-2d3f6c45806c","type":"steps","attributes":{"assignment":"round-robin","escalate_after_seconds":300},"relationships":{"targets":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users"},{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules"}]}}},{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams","attributes":{"avatar":"","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"}},{"id":"ab6140d2-6930-461d-97a6-586847029c89","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1779821494@example.com","name":"","status":"pending"}},{"id":"8626ecfd-ba0f-4acc-a8e7-8239f7f4548e","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1779821494","time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"ab3fc8c7-1f6a-4b5a-a453-90a27f436ea9","type":"layers"}]},"teams":{"data":[{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"teams"}]}}}]}'
+        body: '{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies","attributes":{"name":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","resolve_page_on_policy_end":true,"retries":3,"tags":[]},"relationships":{"steps":{"data":[{"id":"33776417-eba3-4a35-b812-787d937080cf","type":"steps"}]},"teams":{"data":[]}}},"included":[{"id":"33776417-eba3-4a35-b812-787d937080cf","type":"steps","attributes":{"assignment":"round-robin","escalate_after_seconds":300},"relationships":{"targets":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users"},{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules"}]}}},{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams","attributes":{"avatar":"","description":"Description","handle":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","name":"team-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"}},{"id":"017d3cf2-f7e9-4bd9-9a79-33c6799af90a","type":"users","attributes":{"email":"tf-testacconcallteamroutingrulescreateandupdate-local-1787860505@example.com","name":"","status":"pending"}},{"id":"88710d75-a1e7-4e7d-b839-a93add991d64","type":"schedules","attributes":{"name":"Escalation Policy Test Schedule tf-testacconcallteamroutingrulescreateandupdate-local-1787860505","tags":[],"time_zone":"America/New_York"},"relationships":{"layers":{"data":[{"id":"5277fea3-7b93-4bfc-b286-c3ad3fed5c22","type":"layers"}]},"teams":{"data":[{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"teams"}]}}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 445.838375ms
+        duration: 79.532698ms
     - id: 12
       request:
         proto: HTTP/1.1
@@ -440,7 +440,7 @@ interactions:
         headers:
             Accept:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/on-call/teams/df3beee0-3a83-4b89-9196-398a07557ef2/routing-rules?include=rules
+        url: https://api.datadoghq.com/api/v2/on-call/teams/f7a9df2e-22ae-4f34-8371-24e929b0759c/routing-rules?include=rules
         method: GET
       response:
         proto: HTTP/1.1
@@ -450,13 +450,13 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team_routing_rules","relationships":{"rules":{"data":[{"id":"306040f5-6ce4-48e4-a7a2-67017e97a6b4","type":"team_routing_rules"},{"id":"c28c51da-efda-4b39-acf3-53af8453f02e","type":"team_routing_rules"},{"id":"d580deb1-f229-4f3b-b198-8760a477e17a","type":"team_routing_rules"}]}}},"included":[{"id":"306040f5-6ce4-48e4-a7a2-67017e97a6b4","type":"team_routing_rules","attributes":{"actions":[{"type":"workflow","handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1779821494"}],"query":"tags.service:test","time_restriction":{"time_zone":"America/New_York","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}]}}},{"id":"c28c51da-efda-4b39-acf3-53af8453f02e","type":"team_routing_rules","attributes":{"actions":[],"query":"tags.service:payment","urgency":"low"},"relationships":{"policy":{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies"}}}},{"id":"d580deb1-f229-4f3b-b198-8760a477e17a","type":"team_routing_rules","attributes":{"actions":[],"query":"","urgency":"dynamic"},"relationships":{"policy":{"data":{"id":"9d40f0cd-0ae2-4239-95c8-568f8a58ef29","type":"policies"}}}}]}'
+        body: '{"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team_routing_rules","relationships":{"rules":{"data":[{"id":"ee9107dc-9ebf-41c0-85a2-9d9f71c32d8f","type":"team_routing_rules"},{"id":"1f5edd20-0436-4905-9202-c4fa0cd2d1ba","type":"team_routing_rules"},{"id":"d64a123c-7585-4f22-a8bf-4a7932978938","type":"team_routing_rules"}]}}},"included":[{"id":"ee9107dc-9ebf-41c0-85a2-9d9f71c32d8f","type":"team_routing_rules","attributes":{"actions":[{"type":"workflow","handle":"team-rules-test-workflow-tf-testacconcallteamroutingrulescreateandupdate-local-1787860505"}],"query":"tags.service:test","time_restriction":{"time_zone":"America/New_York","restrictions":[{"start_time":"09:00:00","start_day":"monday","end_time":"17:00:00","end_day":"monday"}]}}},{"id":"1f5edd20-0436-4905-9202-c4fa0cd2d1ba","type":"team_routing_rules","attributes":{"actions":[],"query":"tags.service:payment","urgency":"low"},"relationships":{"policy":{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies"}}}},{"id":"d64a123c-7585-4f22-a8bf-4a7932978938","type":"team_routing_rules","attributes":{"actions":[],"query":"","urgency":"dynamic"},"relationships":{"policy":{"data":{"id":"e8c253f8-3051-4a98-a659-a245074a8c29","type":"policies"}}}}]}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 55.034583ms
+        duration: 52.829711ms
     - id: 13
       request:
         proto: HTTP/1.1
@@ -469,14 +469,14 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team_routing_rules"}}
+            {"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team_routing_rules"}}
         form: {}
         headers:
             Accept:
                 - application/json
             Content-Type:
                 - application/json
-        url: https://api.datadoghq.com/api/v2/on-call/teams/df3beee0-3a83-4b89-9196-398a07557ef2/routing-rules
+        url: https://api.datadoghq.com/api/v2/on-call/teams/f7a9df2e-22ae-4f34-8371-24e929b0759c/routing-rules
         method: PUT
       response:
         proto: HTTP/1.1
@@ -486,13 +486,13 @@ interactions:
         trailer: {}
         content_length: 120
         uncompressed: false
-        body: '{"data":{"id":"df3beee0-3a83-4b89-9196-398a07557ef2","type":"team_routing_rules","relationships":{"rules":{"data":[]}}}}'
+        body: '{"data":{"id":"f7a9df2e-22ae-4f34-8371-24e929b0759c","type":"team_routing_rules","relationships":{"rules":{"data":[]}}}}'
         headers:
             Content-Type:
                 - application/vnd.api+json
         status: 200 OK
         code: 200
-        duration: 178.968583ms
+        duration: 431.79761ms
     - id: 14
       request:
         proto: HTTP/1.1
@@ -509,7 +509,7 @@ interactions:
         headers:
             Accept:
                 - '*/*'
-        url: https://api.datadoghq.com/api/v2/on-call/escalation-policies/9d40f0cd-0ae2-4239-95c8-568f8a58ef29
+        url: https://api.datadoghq.com/api/v2/on-call/escalation-policies/e8c253f8-3051-4a98-a659-a245074a8c29
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -523,7 +523,7 @@ interactions:
         headers: {}
         status: 204 No Content
         code: 204
-        duration: 69.552667ms
+        duration: 56.279743ms
     - id: 15
       request:
         proto: HTTP/1.1
@@ -540,7 +540,7 @@ interactions:
         headers:
             Accept:
                 - '*/*'
-        url: https://api.datadoghq.com/api/v2/workflows/67363e05-ac62-4c7f-b296-5f9d8dbb2561
+        url: https://api.datadoghq.com/api/v2/workflows/83bd24c2-d68c-4763-9dab-bf7107d310b5
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -554,7 +554,7 @@ interactions:
         headers: {}
         status: 204 No Content
         code: 204
-        duration: 111.238708ms
+        duration: 89.040787ms
     - id: 16
       request:
         proto: HTTP/1.1
@@ -571,7 +571,7 @@ interactions:
         headers:
             Accept:
                 - '*/*'
-        url: https://api.datadoghq.com/api/v2/on-call/schedules/8626ecfd-ba0f-4acc-a8e7-8239f7f4548e
+        url: https://api.datadoghq.com/api/v2/on-call/schedules/88710d75-a1e7-4e7d-b839-a93add991d64
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -585,7 +585,7 @@ interactions:
         headers: {}
         status: 204 No Content
         code: 204
-        duration: 106.28325ms
+        duration: 92.588169ms
     - id: 17
       request:
         proto: HTTP/1.1
@@ -602,7 +602,7 @@ interactions:
         headers:
             Accept:
                 - '*/*'
-        url: https://api.datadoghq.com/api/v2/team/df3beee0-3a83-4b89-9196-398a07557ef2
+        url: https://api.datadoghq.com/api/v2/team/f7a9df2e-22ae-4f34-8371-24e929b0759c
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -616,7 +616,7 @@ interactions:
         headers: {}
         status: 204 No Content
         code: 204
-        duration: 214.681125ms
+        duration: 188.687472ms
     - id: 18
       request:
         proto: HTTP/1.1
@@ -633,7 +633,7 @@ interactions:
         headers:
             Accept:
                 - '*/*'
-        url: https://api.datadoghq.com/api/v2/users/ab6140d2-6930-461d-97a6-586847029c89
+        url: https://api.datadoghq.com/api/v2/users/017d3cf2-f7e9-4bd9-9a79-33c6799af90a
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -647,4 +647,4 @@ interactions:
         headers: {}
         status: 204 No Content
         code: 204
-        duration: 247.469834ms
+        duration: 286.410021ms
